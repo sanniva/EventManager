@@ -1,0 +1,39 @@
+@page "/login"
+@using EventManager.Web.Components.Layout
+@using Microsoft.FluentUI.AspNetCore.Components
+@layout EmptyLayout
+@rendermode InteractiveServer
+
+<PageTitle>Login</PageTitle>
+
+<FluentStack HorizontalAlignment="HorizontalAlignment.Center"
+             VerticalAlignment="VerticalAlignment.Center"
+             Style="height:100vh;">
+    <FluentCard Style="width:auto;" Height="auto">
+        <FluentEditForm Model="LoginModel" OnValidSubmit="SubmitAsync">
+            <DataAnnotationsValidator/>
+            <FluentStack Orientation="Orientation.Vertical">
+                <div>
+                    <FluentTextField Name="email" @bind-Value="LoginModel.Email" Label="Email" Placeholder="user@email.com"
+                                     Required="true">
+                    </FluentTextField>
+                    <FluentValidationMessage For="@(() => LoginModel.Email)"/>
+                </div>
+
+                <div>
+                    <FluentTextField Name="password" @bind-Value="LoginModel.Password" Label="Password"
+                                     TextFieldType="TextFieldType.Password"
+                                     Required="true">
+                    </FluentTextField>
+                    <FluentValidationMessage For="@(() => LoginModel.Password)"/>
+                </div>
+                <div>
+                    <FluentCheckbox @bind-Value="@LoginModel.RememberMe">Remember me</FluentCheckbox>
+                </div>
+                <div>
+                    <FluentButton  Appearance="Appearance.Accent" Type="ButtonType.Submit">Sign In</FluentButton>
+                </div>
+            </FluentStack>
+        </FluentEditForm>
+    </FluentCard>
+</FluentStack>

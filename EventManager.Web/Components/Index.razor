@@ -1,0 +1,19 @@
+@page "/login"
+@using EventManager.Web.Components.Layout
+@using Microsoft.FluentUI.AspNetCore.Components
+@layout EmptyLayout
+@inject NavigationManager NavigationManager
+
+<h1>Sanniva</h1>
+<div style="width: 300px; display: grid; grid-gap: 12px; grid-auto-flow: column;">
+    <FluentProgressRing></FluentProgressRing>
+</div>
+
+@code {
+protected override async Task OnInitializedAsync()
+{
+await base.OnInitializedAsync();
+// Remove NavigationManager.NavigateTo("/login");
+// Only navigate if you want to redirect somewhere else
+}
+}

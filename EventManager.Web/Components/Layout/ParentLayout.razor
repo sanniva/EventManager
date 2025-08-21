@@ -1,0 +1,10 @@
+@using Microsoft.FluentUI.AspNetCore.Components
+@inherits LayoutComponentBase
+
+@Body
+
+<FluentToastProvider MaxToastCount="10" Timeout="3000" @rendermode="InteractiveServer"/>
+<FluentDialogProvider />
+<FluentTooltipProvider />
+<FluentMessageBarProvider />
+<FluentMenuProvider />
